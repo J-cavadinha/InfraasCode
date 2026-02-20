@@ -34,3 +34,15 @@ resource "google_compute_instance" "vm_instance" {
     }
   }
 }
+
+resource "random_id" "bucket_suffix" {
+  byte_length = 2 # Gera 4 caracteres hexadecimais (ex: 8f3a9b2c)
+}
+
+resource "google_storage_bucket" "storage" {
+  name          = "terraformstate-${random_id.bucket_suffix.hex}"
+  location      = "us-east1"
+  storage_class = "STANDARD"
+  uniform_bucket_level_access = true
+  force_destroy = true
+}
